@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão HotelVilaVerde</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <i class="bi bi-tree-fill me-2 fs-4"></i>
+                <span>Hotel<span class="text-light opacity-75">VilaVerde</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item"><a class="nav-link active px-3 rounded-pill" href="#" onclick="mostrarSeccao('dashboard')"><i class="bi bi-speedometer2 me-1"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 rounded-pill" href="#" onclick="mostrarSeccao('reservas')"><i class="bi bi-calendar-check me-1"></i> Reservas</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 rounded-pill" href="#" onclick="mostrarSeccao('quartos')"><i class="bi bi-door-open me-1"></i> Quartos</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-5">
+        <div id="dashboard" class="seccao-conteudo">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold text-dark mb-0">Visão Geral da Operação</h2>
+                <span class="badge bg-white text-secondary border px-3 py-2 rounded-pill">Ano Fiscal 2025</span>
+            </div>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3"><div class="card card-kpi border-0 shadow-sm h-100 overflow-hidden"><div class="card-body"><h6 class="text-muted text-uppercase small fw-bold">Receita Total</h6><h3 class="fw-bold text-dark mt-2 mb-0 d-flex align-items-center"><i class="bi bi-currency-euro text-success me-2 fs-2"></i><span id="kpi-faturacao">0 €</span></h3><div class="mt-2 text-success small fw-semibold"><i class="bi bi-graph-up-arrow me-1"></i>Acumulado 2025</div></div><div class="progress-bar-bottom bg-success"></div></div></div>
+                <div class="col-md-3"><div class="card card-kpi border-0 shadow-sm h-100 overflow-hidden"><div class="card-body"><h6 class="text-muted text-uppercase small fw-bold">Taxa de Ocupação</h6><h3 class="fw-bold text-dark mt-2 mb-0 d-flex align-items-center"><i class="bi bi-pie-chart text-primary me-2 fs-2"></i><span id="kpi-ocupacao">0%</span></h3><div class="mt-2 text-muted small">Média Anual</div></div><div class="progress-bar-bottom bg-primary"></div></div></div>
+                <div class="col-md-3"><div class="card card-kpi border-0 shadow-sm h-100 overflow-hidden"><div class="card-body"><h6 class="text-muted text-uppercase small fw-bold">Reservas Ativas</h6><h3 class="fw-bold text-dark mt-2 mb-0 d-flex align-items-center"><i class="bi bi-bookmark-check text-info me-2 fs-2"></i><span id="kpi-reservas">0</span></h3><div class="mt-2 text-info small fw-semibold">Confirmadas</div></div><div class="progress-bar-bottom bg-info"></div></div></div>
+                <div class="col-md-3"><div class="card card-kpi border-0 shadow-sm h-100 overflow-hidden"><div class="card-body"><h6 class="text-muted text-uppercase small fw-bold">Ticket Médio</h6><h3 class="fw-bold text-dark mt-2 mb-0 d-flex align-items-center"><i class="bi bi-cash-stack text-warning me-2 fs-2"></i><span id="kpi-ticket">0 €</span></h3><div class="mt-2 text-warning small fw-semibold">Por Reserva</div></div><div class="progress-bar-bottom bg-warning"></div></div></div>
+            </div>
+            <div class="row g-4 mb-4">
+                <div class="col-lg-8"><div class="card border-0 shadow-sm h-100"><div class="card-header bg-white border-0 pt-4 px-4 pb-0"><h5 class="fw-bold mb-0">Distribuição de Faturação Mensal</h5></div><div class="card-body px-4 pb-4"><div class="row align-items-center h-100"><div class="col-md-6 d-flex justify-content-center"><div style="width: 280px; height: 280px;"><canvas id="graficoCircular" width="280" height="280"></canvas></div></div><div class="col-md-6"><div id="legenda-grafico" class="legenda-container mt-3 mt-md-0"></div></div></div></div></div></div>
+                <div class="col-lg-4"><div class="card border-0 shadow-sm h-100"><div class="card-header bg-white border-0 pt-4 px-4 pb-0"><h5 class="fw-bold mb-0">Preferência de Quartos</h5><p class="text-muted small">Por volume de reservas</p></div><div class="card-body px-4" id="grafico-tipos"></div></div></div>
+            </div>
+            <div class="row"><div class="col-12"><div class="card border-0 shadow-sm"><div class="card-header bg-white border-0 pt-4 px-4"><h5 class="fw-bold mb-0"><i class="bi bi-clock-history me-2"></i>Próximas Chegadas</h5></div><div class="card-body p-0"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead class="bg-light"><tr><th class="ps-4">Cliente</th><th>Quarto</th><th>Data Entrada</th><th>Status</th><th>Valor</th></tr></thead><tbody id="tabela-proximas"></tbody></table></div></div></div></div></div>
+        </div>
+
+        <div id="reservas" class="seccao-conteudo d-none">
+            <div class="row align-items-center mb-4">
+                <div class="col-md-6"><h2 class="fw-bold text-dark">Gestão de Reservas</h2></div>
+                <div class="col-md-6"><div class="d-flex gap-2 justify-content-md-end"><div class="input-group" style="max-width: 300px;"><span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span><input type="text" class="form-control border-start-0 ps-0" id="search-cliente" placeholder="Pesquisar cliente..."></div><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalNovaReserva"><i class="bi bi-plus-lg"></i> Nova Reserva</button></div></div>
+            </div>
+            <div class="card shadow-sm border-0"><div class="card-body p-0"><table class="table table-striped table-hover mb-0 align-middle"><thead class="table-dark"><tr><th>ID</th><th>Cliente</th><th>Quarto</th><th>Check-in</th><th>Check-out</th><th>Valor</th><th>Estado</th><th>Ações</th></tr></thead><tbody id="tabela-reservas"></tbody></table></div></div>
+        </div>
+
+        <div id="quartos" class="seccao-conteudo d-none">
+            <h2 class="mb-4 fw-bold text-dark">Catálogo de Quartos e Preços</h2>
+            <div class="row" id="lista-quartos"></div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalNovaReserva" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header bg-success text-white"><h5 class="modal-title">Criar Nova Reserva</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><form id="form-reserva"><input type="hidden" id="edit-id"><div class="mb-3"><label class="form-label">Nome do Cliente</label><input type="text" class="form-control" id="cliente" required></div><div class="mb-3"><label class="form-label">Quarto</label><select class="form-select" id="select-quarto" required></select></div><div class="row"><div class="col-6 mb-3"><label class="form-label">Check-in</label><input type="date" class="form-control" id="checkin" min="2025-01-01" max="2025-12-31" required></div><div class="col-6 mb-3"><label class="form-label">Check-out</label><input type="date" class="form-control" id="checkout" min="2025-01-01" max="2025-12-31" required></div></div><button type="submit" class="btn btn-success w-100">Guardar</button></form></div></div></div></div>
+
+    <div class="modal fade" id="modalEditarPreco" tabindex="-1">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title text-dark">Alterar Tarifa</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="form-editar-preco">
+                        <input type="hidden" id="id-quarto-preco">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tipo de Quarto</label>
+                            <input type="text" class="form-control" id="nome-quarto-preco" disabled>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Novo Preço (€)</label>
+                            <input type="number" class="form-control" id="novo-valor-preco" required min="0" step="1">
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 fw-bold">Atualizar Preço</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

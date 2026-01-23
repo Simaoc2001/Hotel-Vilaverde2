@@ -1,0 +1,36 @@
+/* style.css */
+body { background-color: #f4f6f9; font-family: 'Segoe UI', system-ui, sans-serif; }
+.nav-link { color: rgba(255,255,255,0.7); transition: all 0.2s; }
+.nav-link:hover, .nav-link.active { color: white; background-color: rgba(255,255,255,0.1); }
+.card-kpi { background: white; transition: transform 0.2s, box-shadow 0.2s; }
+.card-kpi:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.08)!important; }
+.progress-bar-bottom { position: absolute; bottom: 0; left: 0; height: 4px; width: 100%; }
+
+/* LEGENDA GRÁFICO CIRCULAR  */
+.legenda-container { max-height: 280px; overflow-y: auto; padding-right: 10px; }
+.legenda-item { 
+    display: flex; 
+    align-items: center; 
+    justify-content: flex-start; 
+    padding: 6px 0; 
+    border-bottom: 1px solid #f0f0f0; 
+    font-size: 0.9rem;
+    gap: 10px; 
+}
+.legenda-cor { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.legenda-mes { font-weight: bold; width: 35px; } 
+.legenda-valor { font-weight: 600; color: #333; }
+.legenda-pct { font-size: 0.8rem; color: #6c757d; margin-left: auto; }
+
+/* TIPOS DE QUARTOS */
+.tipo-row { margin-bottom: 15px; }
+.tipo-header { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px; }
+.progress-thin { height: 8px; border-radius: 4px; background-color: #e9ecef; }
+
+/* STATUS LABELS */
+.status-ativa { color: #157347; background-color: #d1e7dd; padding: 3px 10px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; }
+.status-cancelada { color: #bb2d3b; background-color: #f8d7da; padding: 3px 10px; border-radius: 12px; font-size: 0.85rem; text-decoration: line-through; }
+
+/* QUARTOS */
+.card-quarto { transition: transform 0.2s; cursor: default; }
+.card-quarto:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.08)!important; }
